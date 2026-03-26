@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo</title>
+    <link rel="stylesheet" href="./style.css"></link>
+</head>
+
+<body>
+    <h1>Todo List</h1>
+    <!-- Phần nhập liệu -->
+    <form action="" class="todo-form">
+        <div>
+            <input type="text" placeholder="Nhập công việc" id="todoInput" class="err-input">
+            <p class="err-msg">Dữ liệu vừa nhập vào không hợp lệ</p>
+        </div>
+
+        <input type="date" name="" id="todoDeadline">
+        <select name="" id="todoStatus">
+            <option value="">Trạng thái công việc</option>
+            <option value="To do">To-do</option>
+            <option value="Pending">Pending</option>
+            <option value="Done">Done</option>
+        </select>
+        <button onclick="addTodo(event)">Thêm công việc</button>
+    </form><br>
+
+    <!-- Phần chức năng bên ngoài -->
+    <div>
+        <input type="text" placeholder="Nhập công việc cần tìm kiếm" id="findTodo" oninput="findTodoByName()">
+        <!-- <button onclick="findTodoByName()">Tìm kiếm</button> -->
+        <select name="" id="filterTodo" onchange="filterTodoByStatus()">
+            <option value="">Lọc theo trạng thái</option>
+            <option value="To do">To-do</option>
+            <option value="Pending">Pending</option>
+            <option value="Done">Done</option>
+        </select>
+    </div>
+
+    <!-- Phần hiển thị -->
+    <table style="width: 500px;" id="todoList">
+         <tr>
+            <th>ID</th>
+            <th>To do<button onclick="sortTodoByName()">Tang dan</button></th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr> 
+
+        <!-- <tr>
+            <td>1</td>
+            <td>Đi học</td>
+            <td>25/03</td>
+            <td>To do</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Đi chơi</td>
+            <td>25/03</td>
+            <td>Pending</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Làm bài tập</td>
+            <td>24/03</td>
+            <td>Done</td>
+        </tr> --> 
+    </table>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
